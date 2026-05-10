@@ -135,6 +135,7 @@
 <script>
 import { articleApi, commentApi } from '../api'
 import { formatDateTime } from '../utils/date'
+import { escapeHtml } from '../utils/security'
 
 export default {
   name: 'Article',
@@ -154,8 +155,8 @@ export default {
   computed: {
     renderedContent() {
       if (!this.article || !this.article.content) return ''
-      // 简单的内容渲染，实际项目中可以使用 markdown 解析器
-      return this.article.content
+      const escaped = escapeHtml(this.article.content)
+      return escaped
         .replace(/\n\n/g, '</p><p>')
         .replace(/\n/g, '<br>')
         .replace(/^/, '<p>')
