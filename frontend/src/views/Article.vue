@@ -135,6 +135,7 @@
 <script>
 import { articleApi, commentApi } from '../api'
 import { formatDateTime } from '../utils/date'
+import { sanitize } from '../utils/sanitize'
 
 export default {
   name: 'Article',
@@ -154,12 +155,12 @@ export default {
   computed: {
     renderedContent() {
       if (!this.article || !this.article.content) return ''
-      // 简单的内容渲染，实际项目中可以使用 markdown 解析器
-      return this.article.content
+      const raw = this.article.content
         .replace(/\n\n/g, '</p><p>')
         .replace(/\n/g, '<br>')
         .replace(/^/, '<p>')
         .replace(/$/, '</p>')
+      return sanitize(raw)
     }
   },
   created() {
